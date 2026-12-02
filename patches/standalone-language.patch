@@ -1,0 +1,6 @@
+--- LanguageFilesScanner.swift
++++ LanguageFilesScanner.swift
+@@ -138,3 +138,2 @@
+         } catch {
+-            Logger.shared.log("Cannot read \(resourcesPath): \(error.localizedDescription)", level: .warning)
+             return nil

@@ -1,0 +1,21 @@
+--- DuplicateFinder.swift
++++ DuplicateFinder.swift
+@@ -223,17 +223,15 @@
+             try Task.checkCancellation()
+             let normalizedURL = url.standardizedFileURL
+             if Self.isSymbolicLink(at: normalizedURL) {
+-                enumerator.skipDescendants()
+                 skipped.append(DuplicateSkippedFile(url: normalizedURL, reason: .symbolicLink, detail: nil))
+                 continue
+             }
+             if Self.isPackage(at: normalizedURL) {
+-                enumerator.skipDescendants()
+                 skipped.append(DuplicateSkippedFile(url: normalizedURL, reason: .package, detail: nil))
+                 continue
+             }
+             if Self.isCloudPlaceholder(at: normalizedURL) {
+-                enumerator.skipDescendants()
++                if Self.isDirectory(at: normalizedURL) { enumerator.skipDescendants() }
+                 skipped.append(DuplicateSkippedFile(url: normalizedURL, reason: .cloudPlaceholder, detail: nil))
+                 continue
+             }

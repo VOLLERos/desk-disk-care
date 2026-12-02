@@ -1,0 +1,6 @@
+.DS_Store
+*.app/
+.build/
+__pycache__/
+tests/runs/
+config.local.sh
